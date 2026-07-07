@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Samesta Mahata</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <style>
+    body {
+      background-color: var(--bg-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-header {
+      background-color: rgba(9, 13, 22, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .dashboard-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .dashboard-user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .admin-badge {
+      background-color: rgba(217, 119, 6, 0.15);
+      color: var(--accent-gold-light);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    /* KPI Cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .kpi-title {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .kpi-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      line-height: 1;
+    }
+
+    .kpi-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Table & Card Container */
+    .data-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-header-actions {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .search-input {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+      width: 250px;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold-light);
+    }
+
+    /* Responsive Table */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .table-bookings {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .table-bookings th {
+      background-color: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .table-bookings td {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      vertical-align: top;
+    }
+
+    .table-bookings tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-bookings tr:hover td {
+      background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    .visitor-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .visitor-name {
+      font-weight: 600;
+    }
+
+    .visitor-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .badge-unit {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .datetime-cell {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .datetime-time {
+      font-size: 0.8rem;
+      color: var(--accent-gold-light);
+      font-weight: 500;
+    }
+
+    .notes-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 250px;
+      word-wrap: break-word;
+      white-space: pre-line;
+    }
+
+    .btn-delete {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-delete:hover {
+      background-color: var(--error);
+      color: #fff;
+    }
+
+    .btn-logout {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+      background-color: transparent;
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    .btn-logout:hover {
+      background-color: var(--error);
+      color: #fff;
+    }
+
+    .loading-state, .empty-state {
+      padding: 4rem 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-content">Pesan toast disini...</span>
+  </div>
+
+  <!-- Dashboard Top Navigation -->
+  <header class="dashboard-header">
+    <div class="dashboard-nav">
+      <a href="../index.html" class="logo">
+        <span class="logo-main">SAMESTA MAHATA</span>
+        <span class="logo-sub">Panel Admin</span>
+      </a>
+      <div class="dashboard-user">
+        <span class="admin-badge">Admin Mode</span>
+        <span id="admin-username" style="font-weight: 500; font-size: 0.95rem;">admin</span>
+        <button class="btn btn-logout" id="logout-btn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard-container">
+    
+    <!-- KPI Summary Cards -->
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <span class="kpi-title">Total Booking Kunjungan</span>
+        <span class="kpi-value" id="kpi-total-bookings">0</span>
+        <span class="kpi-subtitle">Semua data booking terdaftar</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-title">Tipe Studio Minat</span>
+        <span class="kpi-value" id="kpi-studio-bookings">0</span>
+        <span class="kpi-subtitle">Peminat Tipe Studio</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-title">Tipe 1 & 2 Kamar Minat</span>
+        <span class="kpi-value" id="kpi-large-bookings">0</span>
+        <span class="kpi-subtitle">Peminat unit 1BR dan 2BR</span>
+      </div>
+    </section>
+
+    <!-- Bookings Data Card -->
+    <section class="data-card">
+      <div class="card-header-actions">
+        <h2 class="card-title">Daftar Jadwal Kunjungan</h2>
+        <input type="text" id="search-input" class="search-input" placeholder="Cari nama atau telepon...">
+      </div>
+
+      <div class="table-responsive">
+        <table class="table-bookings">
+          <thead>
+            <tr>
+              <th style="width: 60px;">No</th>
+              <th>Informasi Pengunjung</th>
+              <th>Unit Diminati</th>
+              <th>Tanggal & Waktu</th>
+              <th>Catatan</th>
+              <th style="width: 120px; text-align: center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-table-body">
+            <!-- Loaded dynamically via JS -->
+            <tr>
+              <td colspan="6" class="loading-state">Memuat data booking kunjungan...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin JS Logic -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

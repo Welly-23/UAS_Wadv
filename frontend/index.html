@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samesta Mahata Tanjung Barat - Booking Kunjungan</title>
+  
+  <!-- Meta SEO -->
+  <meta name="description" content="Sistem Booking Kunjungan Apartemen Samesta Mahata Tanjung Barat secara Online. Pilih unit favorit Anda (Studio, 1BR, 2BR) dan jadwalkan kunjungan secara instan.">
+  <meta name="keywords" content="Samesta Mahata, Tanjung Barat, Apartemen Jakarta Selatan, Booking Kunjungan, Apartemen Mahata">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-content">Pesan toast disini...</span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-main">SAMESTA MAHATA</span>
+        <span class="logo-sub">Tanjung Barat</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#" class="nav-link">Beranda</a>
+        <a href="#unit" class="nav-link">Tipe Unit</a>
+        <a href="#booking" class="nav-link">Jadwal Kunjungan</a>
+        <a href="admin/login.html" class="nav-link gold-text" style="font-weight: 600;">Admin Area</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary nav-btn">Booking Sekarang</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home" style="background-image: url('images/apartment_hero.png');">
+    <div class="hero-content animate-fade-in">
+      <span class="hero-subtitle">Hunian Vertikal Modern</span>
+      <h1 class="hero-title"><span class="gradient-text">Samesta Mahata</span><br>Tanjung Barat</h1>
+      <p class="hero-description">
+        Nikmati konsep hunian pintar terintegrasi stasiun KRL (TOD) yang memadukan mobilitas tinggi dengan kemewahan hidup urban modern di Jakarta Selatan.
+      </p>
+      <div class="hero-btns">
+        <a href="#unit" class="btn btn-primary">Lihat Unit</a>
+        <a href="#booking" class="btn btn-secondary">Jadwalkan Kunjungan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unit Section -->
+  <section class="section" id="unit">
+    <div class="section-header">
+      <span class="section-tag">Pilihan Hunian</span>
+      <h2 class="section-title">Tipe Unit Apartemen</h2>
+      <p class="section-desc">
+        Temukan berbagai tipe ruang yang dirancang dengan tata letak optimal, pencahayaan alami maksimal, dan spesifikasi material premium untuk kenyamanan Anda.
+      </p>
+    </div>
+    
+    <!-- Unit Grid container filled dynamically via Javascript -->
+    <div class="unit-grid" id="unit-grid">
+      <!-- Loading Placeholder -->
+      <div style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">
+        Memuat data tipe unit...
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="booking-section" id="booking" style="background-image: url('images/apartment_lobby.png');">
+    <div class="section" style="padding: 4rem 2rem;">
+      <div class="section-header">
+        <span class="section-tag" style="color: var(--accent-gold-light)">Reservasi Online</span>
+        <h2 class="section-title" style="color: #fff">Booking Jadwal Kunjungan</h2>
+        <p class="section-desc" style="color: var(--text-secondary)">
+          Silakan jadwalkan waktu kunjungan show unit Anda. Tim Sales Representative kami akan mendampingi dan menjelaskan detail proyek secara lengkap.
+        </p>
+      </div>
+
+      <div class="booking-container">
+        <div class="booking-card">
+          <form class="booking-form" id="booking-form">
+            
+            <div class="form-group">
+              <label for="visitor-name">Nama Lengkap *</label>
+              <input type="text" id="visitor-name" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="visitor-email">Alamat Email *</label>
+                <input type="email" id="visitor-email" placeholder="nama@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="visitor-phone">Nomor Whatsapp/HP *</label>
+                <input type="tel" id="visitor-phone" placeholder="Contoh: 081234567890" required>
+              </div>
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="booking-date">Tanggal Kunjungan *</label>
+                <input type="date" id="booking-date" required>
+              </div>
+              <div class="form-group">
+                <label for="booking-time">Waktu Kunjungan *</label>
+                <select id="booking-time" required>
+                  <option value="" disabled selected>Pilih Jam Kunjungan</option>
+                  <option value="09:00 - 11:00">Pagi (09:00 - 11:00 WIB)</option>
+                  <option value="11:00 - 13:00">Siang (11:00 - 13:00 WIB)</option>
+                  <option value="13:00 - 15:00">Siang (13:00 - 15:00 WIB)</option>
+                  <option value="15:00 - 17:00">Sore (15:00 - 17:00 WIB)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="unit-select">Tipe Unit yang Diminati *</label>
+              <select id="unit-select" required>
+                <option value="" disabled selected>Pilih Tipe Unit</option>
+                <!-- Filled dynamically via JS -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Catatan Tambahan (Opsional)</label>
+              <textarea id="notes" rows="4" placeholder="Tuliskan jika ada kebutuhan khusus atau pertanyaan awal..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Konfirmasi Jadwal Kunjungan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-main">SAMESTA MAHATA</span>
+          <span class="logo-sub">Tanjung Barat</span>
+        </a>
+        <p>
+          Pelopor hunian berkonsep Transit Oriented Development (TOD) pertama di Jakarta Selatan, menempel langsung dengan stasiun KRL Tanjung Barat.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-title">Tautan Cepat</h4>
+        <div class="footer-links">
+          <a href="#">Beranda</a>
+          <a href="#unit">Tipe Unit</a>
+          <a href="#booking">Jadwal Kunjungan</a>
+          <a href="admin/login.html">Admin Area</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Kontak Kami</h4>
+        <div class="footer-contact-item">
+          <i>📍</i> Jl. Raya Tanjung Barat No.163, Jakarta Selatan
+        </div>
+        <div class="footer-contact-item">
+          <i>📞</i> (021) 782-9900
+        </div>
+        <div class="footer-contact-item">
+          <i>✉️</i> info@samestamahata.co.id
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Samesta Mahata Tanjung Barat. UAS Web Advanced Development.</p>
+      <p>Dibuat oleh Mahasiswa (NIM: 24110400027)</p>
+    </div>
+  </footer>
+
+  <!-- JS Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
